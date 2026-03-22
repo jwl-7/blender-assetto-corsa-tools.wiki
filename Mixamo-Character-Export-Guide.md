@@ -70,7 +70,7 @@ If you don't care about microptimizing for filesize, then paste this code into a
 @echo off
 set NVTT="C:\Program Files\NVIDIA Corporation\NVIDIA Texture Tools\nvtt_export.exe"
 
-if not exist "textures" mkdir "textures"
+if not exist "texture" mkdir "texture"
 
 set count=0
 

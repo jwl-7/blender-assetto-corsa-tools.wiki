@@ -59,7 +59,7 @@
 |---|---|---|
 | Has transparency | `BC3` | Color Map |
 | No transparency | `BC1` | Color Map |
-| Normal map (purple/blue) | `BC3` | Normal Map: Tangent Space |
+| Normal map (purple/blue) | `BC3` | Color Map |
 | Grayscale (no color) | `BC1` or `BC3` | Grayscale |
 
 5. Save each image as a `.dds` file.

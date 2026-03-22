@@ -62,6 +62,8 @@
 | Normal map (purple/blue) | `BC5u` | Normal Map: Tangent Space |
 | Grayscale (no color) | `BC1` or `BC3` | Grayscale |
 
+NOTE: If your normal map exports as green, then use `BC3` | `Color Map` instead.
+
 5. Save each image as a `.dds` file.
 6. Place all texture files into a `/texture` directory.
 

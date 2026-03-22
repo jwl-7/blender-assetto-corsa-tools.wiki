@@ -72,21 +72,19 @@ set NVTT="C:\Program Files\NVIDIA Corporation\NVIDIA Texture Tools\nvtt_export.e
 
 if not exist "dds_textures" mkdir "dds_textures"
 
-set count=0
-
+echo.
 for %%f in (*.png) do (
-    set /a count+=1
-    echo [%%count%%] Converting %%f...
     %NVTT% "%%f" --format bc3 --output "dds_textures\%%~nf.dds"
+    echo  %%f
 )
 
 echo.
-echo Done! %%count%% file(s) converted.
+echo Done!
 pause
 ```
 1. Paste the code in `.bat`
 2. Drop the batch file in same folder as textures
-3. Run the file and the `.dds` files will be exported to a `/texture` folder
+3. Run the file and the `.dds` files will be exported to `/dds_textures`
 
 ---
 

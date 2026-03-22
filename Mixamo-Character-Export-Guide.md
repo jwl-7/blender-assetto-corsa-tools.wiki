@@ -70,23 +70,23 @@ If you don't care about microptimizing for filesize, then paste this code into a
 @echo off
 set NVTT="C:\Program Files\NVIDIA Corporation\NVIDIA Texture Tools\nvtt_export.exe"
 
-if not exist "texture" mkdir "texture"
+if not exist "dds_textures" mkdir "dds_textures"
 
 set count=0
 
 for %%f in (*.png) do (
     set /a count+=1
     echo [%%count%%] Converting %%f...
-    %NVTT% "%%f" --format bc3 --output "texture\%%~nf.dds"
+    %NVTT% "%%f" --format bc3 --output "dds_textures\%%~nf.dds"
 )
 
 echo.
 echo Done! %%count%% file(s) converted.
 pause
 ```
-1. Paste code in `.bat`
-2. Place `.bat` file in same folder as textures
-3. Run `.bat` and the `.dds` files will be exported to `/texture` folder
+1. Paste the code in `.bat`
+2. Drop the batch file in same folder as textures
+3. Run the file and the `.dds` files will be exported to a `/texture` folder
 
 ---
 

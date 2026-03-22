@@ -65,6 +65,29 @@
 5. Save each image as a `.dds` file.
 6. Place all texture files into a `/texture` directory.
 
+If you don't care about microptimizing for filesize, then paste this code into a `.bat` file:
+```batch
+@echo off
+set NVTT="C:\Program Files\NVIDIA Corporation\NVIDIA Texture Tools\nvtt_export.exe"
+
+if not exist "textures" mkdir "textures"
+
+set count=0
+
+for %%f in (*.png) do (
+    set /a count+=1
+    echo [%%count%%] Converting %%f...
+    %NVTT% "%%f" --format bc3 --output "texture\%%~nf.dds"
+)
+
+echo.
+echo Done! %%count%% file(s) converted.
+pause
+```
+1. Paste code in `.bat`
+2. Place `.bat` file in same folder as textures
+3. Run `.bat` and the `.dds` files will be exported to `/texture` folder
+
 ---
 
 ## Making the Persistence File fbx.ini

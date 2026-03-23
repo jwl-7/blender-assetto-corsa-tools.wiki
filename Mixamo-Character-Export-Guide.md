@@ -41,9 +41,11 @@
 2. Import the FBX downloaded from Mixamo.
 3. Left-click on the root node (the **Armature**).
 4. In the **Layout** tab, switch to **Edit Mode**.
-5. Click **Armature → Assetto Corsa Mixamo → Add acroot Bone**.
+5. (optional) Click **Armature → Assetto Corsa Mixamo → Add acroot Bone**.
 6. Switch back to **Object Mode**.
-7. Select each root mesh node (body, face, hair, etc.) → `Ctrl + A` → **Apply Rotation**.
+7. 
+  - Select each mesh node (body, face, hair, etc.) → `Ctrl + A` → **Apply Rotation**.
+8. Verify that each mesh node (NOT the root `Armature` node (icon looks like a stickman)) has their rotation & transform applied and has following `Transform` properties:
 8. Export to FBX with the same settings as Part 1.
 
 ---
@@ -110,18 +112,6 @@ pause
 | txDetail | `NULL.dds` |
 
 5. Go to **File → Save Persistence**.
-6. Open the persistence file and verify each mesh has the following properties:
-
-```
-ACTIVE=1
-PRIORITY=0
-VISIBLE=1
-TRANSPARENT=0
-CAST_SHADOWS=1
-LOD_IN=0
-LOD_OUT=0
-RENDERABLE=1
-```
 
 ---
 

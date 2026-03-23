@@ -43,10 +43,35 @@
 4. In the **Layout** tab, switch to **Edit Mode**.
 5. (optional) Click **Armature → Assetto Corsa Mixamo → Add acroot Bone**.
 6. Switch back to **Object Mode**.
-7. 
-  - Select each mesh node (body, face, hair, etc.) → `Ctrl + A` → **Apply Rotation**.
-8. Verify that each mesh node (NOT the root `Armature` node (icon looks like a stickman)) has their rotation & transform applied and has following `Transform` properties:
-8. Export to FBX with the same settings as Part 1.
+7. - Select each mesh node (body, face, hair, etc.) → `Ctrl + A` → [Apply] **Rotation & Scale**.
+   - Do NOT do this to the root `Armature` node (icon looks like an orange stickman)
+8. Verify that each mesh node has their rotation & transform applied and has following properties:
+**Transform**
+| Setting | Value |
+|---|---|
+| Rotation X | `0°` |
+| Rotation Y | `0°` |
+| Rotation Z | `0°` |
+| Mode | `XYZ Euler` |
+| Scale X | `1.000` |
+| Scale Y | `1.000` |
+| Scale Z | `1.000` |
+9. - Set the root `Armature` node to have `[Transform] Rotation X: 90°` applied to it with the model oriented correctly in blender
+   - If the model is already upright, then:
+     - Set `[Transform] Rotation X: -90°`
+     - `Ctrl + A` → [Apply] **Rotation**
+     - Set `[Transform] Rotation X: 90°` (model should be upright and oriented correctly)
+10. Export to FBX with the following settings:
+**Transform**
+| Setting | Value |
+|---|---|
+| Scale | `1` |
+| Apply Scalings | `FBX All` |
+| Forward | `-Z Forward` |
+| Up | `Y Up` |
+| Apply Unit | `Yes` |
+| Use Space Transform | `Yes` |
+| Apply Transform | `No` |
 
 ---
 

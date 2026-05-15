@@ -46,6 +46,7 @@
 7. - Select each mesh node (body, face, hair, etc.) → `Ctrl + A` → [Apply] **Rotation & Scale**.
    - Do NOT do this to the root `Armature` node (icon looks like an orange stickman)
 8. Verify that each mesh node has their rotation & transform applied and has following properties:
+
 **Transform**
 | Setting | Value |
 |---|---|
@@ -56,12 +57,14 @@
 | Scale X | `1.000` |
 | Scale Y | `1.000` |
 | Scale Z | `1.000` |
+
 9. - Set the root `Armature` node to have `[Transform] Rotation X: 90°` applied to it with the model oriented correctly in blender
    - If the model is already upright, then:
      - Set `[Transform] Rotation X: -90°`
      - `Ctrl + A` → [Apply] **Rotation**
      - Set `[Transform] Rotation X: 90°` (model should be upright and oriented correctly)
 10. Export to FBX with the following settings:
+
 **Transform**
 | Setting | Value |
 |---|---|

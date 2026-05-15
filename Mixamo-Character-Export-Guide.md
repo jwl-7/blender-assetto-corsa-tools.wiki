@@ -131,10 +131,10 @@ pause
 | ksDiffuse | `0.2` |
 | ksSpecular | `0.1` |
 | ksSpecularEXP | `10` |
-| txDiffuse | Main texture: color/detail |
-| txNormal | Bump texture: purple/green (alt: main texture) |
-| txMaps | Roughness texture: black/white (alt:`NULL.dds`) |
-| txDetail | Specular texture: black/white (alt: `NULL.dds` |
+| txDiffuse | Main texture: `color/detail` |
+| txNormal | Bump texture: `purple/green` (alt: `mainTexture.dds`) |
+| txMaps | Roughness texture: `black/white` (alt:`NULL.dds`) |
+| txDetail | Specular texture: `black/white` (alt: `NULL.dds` |
 
 5. Go to **File → Save Persistence**.
 

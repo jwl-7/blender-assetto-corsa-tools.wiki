@@ -40,12 +40,12 @@
 1. Open a new, empty Blender file.
 2. Import the FBX downloaded from Mixamo.
 3. Left-click on the root node (the **Armature**).
-4. In the **Layout** tab, switch to **Edit Mode**.
-5. (optional) Click **Armature → Assetto Corsa Mixamo → Add acroot Bone**.
-6. Switch back to **Object Mode**.
-7. - Select each mesh node (body, face, hair, etc.) → `Ctrl + A` → [Apply] **Rotation & Scale**.
+4. Press `N` → **Assetto Corsa** tab → **Mixamo Tools** → **One-Click Mixamo Fix**.
+   - Adds the `acroot` bone, renames `mixamorig<N>:` bones to `mixamorig:`, and fixes the armature scale
+   - The individual buttons (**Add acroot Bone**, **Rename Rig Bones**, **Fix Scale**) are below it if you only need one
+5. - Select each mesh node (body, face, hair, etc.) → `Ctrl + A` → [Apply] **Rotation & Scale**.
    - Do NOT do this to the root `Armature` node (icon looks like an orange stickman)
-8. Verify that each mesh node has their rotation & transform applied and has following properties:
+6. Verify that each mesh node has their rotation & transform applied and has following properties:
 
 **Transform**
 | Setting | Value |
@@ -58,12 +58,11 @@
 | Scale Y | `1.000` |
 | Scale Z | `1.000` |
 
-9. - Set the root `Armature` node to have `[Transform] Rotation X: 90°` applied to it with the model oriented correctly in blender
-   - If the model is already upright, then:
-     - Set `[Transform] Rotation X: -90°`
-     - `Ctrl + A` → [Apply] **Rotation**
-     - Set `[Transform] Rotation X: 90°` (model should be upright and oriented correctly)
-10. Export to FBX with the following settings:
+7. - Set the root `Armature` node to have `[Transform] Rotation X: 90°` applied to it with the model oriented correctly in blender
+   - If the model is already upright, select the `Armature` and click **Character Tools** → **Add 90° rotation to armature**
+     - This sets `Rotation X: -90°`, applies the rotation, then sets `Rotation X: 90°` (model stays upright and oriented correctly)
+8. (optional) If you're making an atlas or extra texture maps, do [Texture Atlas & Maps](#texture-atlas--maps-optional) now, before exporting.
+9. Export to FBX with the following settings:
 
 **Transform**
 | Setting | Value |
@@ -78,7 +77,48 @@
 
 ---
 
+## Texture Atlas & Maps (optional)
+
+Combines every material into one texture, then fills the normal, maps, and detail slots so the character isn't flat. Do this before exporting the FBX.
+
+> **Keep textures at 1024×1024 or smaller.** Pedestrians are small on screen, so bigger textures only cost file size and VRAM. If you skip the atlas, resize each texture before converting it to `.dds`.
+
+1. Install [Shotariya's Material Combiner](https://github.com/Grim-es/material-combiner-addon).
+2. Press `N` → **MatCombiner** tab.
+3. Select all materials, then set:
+
+| Setting | Value |
+|---|---|
+| Atlas Size | `Strict Custom` |
+| Width / Height | `1024` / `1024` |
+| Atlas PBR Maps | `Off` |
+| Save Location | your texture folder |
+
+4. Click **Create Atlas**. Every mesh now uses one material (`material_atlas_<id>_1`) with one texture (`Atlas_<id>.png`).
+5. Open `Atlas_<id>.png` in [NormalMap-Online](https://cpetry.github.io/NormalMap-Online/) and download these maps into the same folder:
+
+| Map | Save as | AC slot |
+|---|---|---|
+| Normal | `Atlas_Normal_Map_<id>.png` | `txNormal` |
+| Roughness / gloss | `Atlas_Roughness_<id>.png` | `txMaps` |
+| Specular | `Atlas_Specular_<id>.png` | `txDetail` |
+
+   - The NVIDIA Texture Tools Exporter can also make the normal map, but not the other two.
+6. In the **Shading** tab, select the atlas material and add an **Image Texture** node for each of the three maps (Color Space: `Non-Color`). They don't need to be connected to anything.
+7. Select each node → `N` → **Assetto Corsa** → set **Shader Input Name** to its AC slot from the table above.
+   - The default is `txDiffuse`, so all three must be changed.
+
+---
+
 ## Making Texture Files .dds
+
+**Quick way (in Blender):** Save the `.blend` in the folder you'll export to, then click **Track Tools** → **Convert Textures to DDS**.
+- Requires [NVIDIA Texture Tools Exporter](https://developer.nvidia.com/texture-tools-exporter) (set the path to `nvtt_export.exe` in the add-on preferences if it isn't installed at the default location)
+- Works with packed textures, no need to unpack
+- Writes `<image name>.dds` for every image node into the `/texture` folder, plus `NULL.dds` (includes the atlas and the three maps from [Texture Atlas & Maps](#texture-atlas--maps-optional))
+- Every texture is `BC3`, so files are larger than picking a format per texture
+
+**Manual way (smaller files):**
 
 1. Open your Blender file.
 2. Go to **File → External Data → Unpack Resources**.
@@ -136,10 +176,18 @@ pause
 | ksSpecularEXP | `10` |
 | txDiffuse | Main texture: `color/detail` |
 | txNormal | Bump texture: `purple/green` (alt: `mainTexture.dds`) |
-| txMaps | Roughness texture: `black/white` (alt:`NULL.dds`) |
-| txDetail | Specular texture: `black/white` (alt: `NULL.dds` |
+| txMaps | Roughness texture: `black/white` (alt: `NULL.dds`) |
+| txDetail | Specular texture: `black/white` (alt: `NULL.dds`) |
 
 5. Go to **File → Save Persistence**.
+
+**Shortcut for the material values:** after step 3, in Blender click **Character Tools** → **Configure Persistence File (fbx.ini)** and pick the `fbx.ini`. It writes into every material:
+- `ksAmbient 0.3`, `ksDiffuse 0.2`, `ksSpecular 0.1`, `ksSpecularEXP 10`
+- Alpha blend and alpha test off
+- `txDiffuse` / `txNormal` / `txMaps` / `txDetail` = the `.dds` of the image node with that **Shader Input Name** (the same names **Convert Textures to DDS** writes)
+- Slots without an image get `NULL.dds` (`txDiffuse` falls back to `<material name>.dds`)
+
+The shader still has to be set to `ksSkinnedMesh` in ksEditor.
 
 ---
 
@@ -160,8 +208,6 @@ pause
 4. Delete any animations that aren't the one you want to use.
 5. Change the display mode back to **View Layer**.
 6. Click on the root **Armature**.
-7. Switch to the **Animation** tab.
-8. In the bottom window, switch to **Action Editor**.
-9. In the middle, make sure the correct animation is selected.
-10. On the right side, enable **Manual Frame Range**.
-11. Go to **File → Export → Assetto Corsa Animation**.
+7. (optional) Switch to the **Animation** tab, set the bottom window to **Action Editor**, and check that the correct animation is selected.
+8. Go to **File → Export → Assetto Corsa Animation (.ksanim)**.
+   - Exports the full frame range of the animations in use, so no need to set the frame range manually
